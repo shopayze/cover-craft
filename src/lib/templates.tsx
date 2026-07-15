@@ -1,0 +1,298 @@
+import React from "react";
+import { TemplateMeta, TextSlot, ImageSlot, FontChoice } from "./types";
+import {
+  T01_MinimalCentered,
+  T02_LeftSplit,
+  T03_BoldTopBar,
+  T04_GlassCard,
+  T05_DiagonalPhoto,
+  T06_FeatureTrio,
+  T07_EditorialSerif,
+  T08_NeonDark,
+  T09_PhotoFrame,
+  T10_Geometric,
+  T11_Podcast,
+  T12_CourseList,
+  T13_Quote,
+  T14_Product,
+  T15_Event,
+  T16_SplitHalves,
+  T17_Magazine,
+  T18_Pastel,
+  T19_TechGrid,
+  T20_Collage,
+} from "@/components/templates";
+
+export interface TemplateEntry {
+  meta: TemplateMeta;
+  render: (data: any) => React.ReactElement;
+}
+
+const C = (c: string) => c; // helper for readability
+
+export const TEMPLATES: TemplateEntry[] = [
+  {
+    meta: {
+      id: "minimal-centered",
+      name: "Minimal Centered",
+      description: "Clean centered typography on a gradient.",
+      category: "Minimal",
+      texts: ["eyebrow", "heading", "subheading", "footer"],
+      images: [],
+      defaultTheme: { bgFrom: "#0f172a", bgTo: "#334155", accent: "#38bdf8", accent2: "#818cf8", text: "#f8fafc", muted: "#cbd5e1" },
+      defaultFonts: { heading: "Poppins", body: "Inter" },
+    },
+    render: T01_MinimalCentered,
+  },
+  {
+    meta: {
+      id: "left-split",
+      name: "Left Split Photo",
+      description: "Photo on the left, text on the right.",
+      category: "Photo",
+      texts: ["eyebrow", "heading", "subheading"],
+      images: ["main", "logo"],
+      defaultTheme: { bgFrom: "#111827", bgTo: "#1f2937", accent: "#f59e0b", accent2: "#ef4444", text: "#f9fafb", muted: "#d1d5db" },
+      defaultFonts: { heading: "Montserrat", body: "Inter" },
+    },
+    render: T02_LeftSplit,
+  },
+  {
+    meta: {
+      id: "bold-top-bar",
+      name: "Bold Top Bar",
+      description: "Strong color block with diagonal accent.",
+      category: "Bold",
+      texts: ["badge", "heading", "subheading", "footer"],
+      images: [],
+      defaultTheme: { bgFrom: "#0b1120", bgTo: "#0b1120", accent: "#22d3ee", accent2: "#f43f5e", text: "#ffffff", muted: "#94a3b8" },
+      defaultFonts: { heading: "Oswald", body: "Inter" },
+    },
+    render: T03_BoldTopBar,
+  },
+  {
+    meta: {
+      id: "glass-card",
+      name: "Glass Card",
+      description: "Frosted glass card over blurred orbs.",
+      category: "Modern",
+      texts: ["eyebrow", "heading", "subheading"],
+      images: [],
+      defaultTheme: { bgFrom: "#312e81", bgTo: "#831843", accent: "#a855f7", accent2: "#ec4899", text: "#ffffff", muted: "#e9d5ff" },
+      defaultFonts: { heading: "Poppins", body: "Inter" },
+    },
+    render: T04_GlassCard,
+  },
+  {
+    meta: {
+      id: "diagonal-photo",
+      name: "Diagonal Photo",
+      description: "Clipped photo with angled color panel.",
+      category: "Photo",
+      texts: ["badge", "heading", "subheading"],
+      images: ["main"],
+      defaultTheme: { bgFrom: "#0f172a", bgTo: "#0f172a", accent: "#10b981", accent2: "#06b6d4", text: "#ffffff", muted: "#cbd5e1" },
+      defaultFonts: { heading: "Montserrat", body: "Inter" },
+    },
+    render: T05_DiagonalPhoto,
+  },
+  {
+    meta: {
+      id: "feature-trio",
+      name: "Feature Trio",
+      description: "Heading with three feature pills.",
+      category: "List",
+      texts: ["eyebrow", "heading", "subheading", "feature1", "feature2", "feature3"],
+      images: ["logo"],
+      defaultTheme: { bgFrom: "#1e1b4b", bgTo: "#312e81", accent: "#f59e0b", accent2: "#8b5cf6", text: "#ffffff", muted: "#c7d2fe" },
+      defaultFonts: { heading: "Poppins", body: "Inter" },
+    },
+    render: T06_FeatureTrio,
+  },
+  {
+    meta: {
+      id: "editorial-serif",
+      name: "Editorial Serif",
+      description: "Magazine-style serif headline.",
+      category: "Editorial",
+      texts: ["eyebrow", "heading", "subheading", "footer"],
+      images: [],
+      defaultTheme: { bgFrom: "#faf7f0", bgTo: "#efe9dc", accent: "#b91c1c", accent2: "#92400e", text: "#1c1917", muted: "#78716c" },
+      defaultFonts: { heading: "Playfair Display", body: "Inter" },
+    },
+    render: T07_EditorialSerif,
+  },
+  {
+    meta: {
+      id: "neon-dark",
+      name: "Neon Dark",
+      description: "Glowing neon text on deep black.",
+      category: "Bold",
+      texts: ["badge", "heading", "subheading"],
+      images: [],
+      defaultTheme: { bgFrom: "#050510", bgTo: "#050510", accent: "#22d3ee", accent2: "#e879f9", text: "#ffffff", muted: "#a5b4fc" },
+      defaultFonts: { heading: "Space Grotesk", body: "Inter" },
+    },
+    render: T08_NeonDark,
+  },
+  {
+    meta: {
+      id: "photo-frame",
+      name: "Photo Frame",
+      description: "Full-bleed photo with caption overlay.",
+      category: "Photo",
+      texts: ["eyebrow", "heading", "subheading", "footer"],
+      images: ["main", "logo"],
+      defaultTheme: { bgFrom: "#0f172a", bgTo: "#1e293b", accent: "#f97316", accent2: "#ef4444", text: "#ffffff", muted: "#e2e8f0" },
+      defaultFonts: { heading: "Montserrat", body: "Inter" },
+    },
+    render: T09_PhotoFrame,
+  },
+  {
+    meta: {
+      id: "geometric",
+      name: "Geometric Blocks",
+      description: "Color blocks and playful shapes.",
+      category: "Modern",
+      texts: ["eyebrow", "heading", "subheading"],
+      images: [],
+      defaultTheme: { bgFrom: "#0c0a09", bgTo: "#0c0a09", accent: "#facc15", accent2: "#fb7185", text: "#ffffff", muted: "#d6d3d1" },
+      defaultFonts: { heading: "Poppins", body: "Inter" },
+    },
+    render: T10_Geometric,
+  },
+  {
+    meta: {
+      id: "podcast",
+      name: "Podcast Mic",
+      description: "Centered mic badge for episodes.",
+      category: "Media",
+      texts: ["eyebrow", "heading", "subheading", "footer"],
+      images: [],
+      defaultTheme: { bgFrom: "#18181b", bgTo: "#3f1d5e", accent: "#a855f7", accent2: "#ec4899", text: "#ffffff", muted: "#d8b4fe" },
+      defaultFonts: { heading: "Poppins", body: "Inter" },
+    },
+    render: T11_Podcast,
+  },
+  {
+    meta: {
+      id: "course-list",
+      name: "Course List",
+      description: "Headline with checklist of features.",
+      category: "List",
+      texts: ["eyebrow", "heading", "feature1", "feature2", "feature3"],
+      images: [],
+      defaultTheme: { bgFrom: "#082f49", bgTo: "#0c4a6e", accent: "#38bdf8", accent2: "#22d3ee", text: "#ffffff", muted: "#bae6fd" },
+      defaultFonts: { heading: "Montserrat", body: "Inter" },
+    },
+    render: T12_CourseList,
+  },
+  {
+    meta: {
+      id: "quote",
+      name: "Quote Poster",
+      description: "Large italic quote presentation.",
+      category: "Editorial",
+      texts: ["heading", "subheading"],
+      images: [],
+      defaultTheme: { bgFrom: "#1a1033", bgTo: "#2d1b4e", accent: "#c084fc", accent2: "#f472b6", text: "#ffffff", muted: "#e9d5ff" },
+      defaultFonts: { heading: "Playfair Display", body: "Inter" },
+    },
+    render: T13_Quote,
+  },
+  {
+    meta: {
+      id: "product",
+      name: "Product Showcase",
+      description: "Feature copy beside a product shot.",
+      category: "Photo",
+      texts: ["badge", "heading", "subheading", "feature1", "feature2"],
+      images: ["main"],
+      defaultTheme: { bgFrom: "#0f172a", bgTo: "#1e293b", accent: "#34d399", accent2: "#10b981", text: "#ffffff", muted: "#cbd5e1" },
+      defaultFonts: { heading: "Poppins", body: "Inter" },
+    },
+    render: T14_Product,
+  },
+  {
+    meta: {
+      id: "event",
+      name: "Event Ticket",
+      description: "Bordered ticket-style event cover.",
+      category: "Event",
+      texts: ["eyebrow", "heading", "subheading", "footer"],
+      images: ["logo"],
+      defaultTheme: { bgFrom: "#060d1a", bgTo: "#0b1f3a", accent: "#ff5a5f", accent2: "#ffb86c", text: "#ffffff", muted: "#cbd5e1" },
+      defaultFonts: { heading: "Oswald", body: "Inter" },
+    },
+    render: T15_Event,
+  },
+  {
+    meta: {
+      id: "split-halves",
+      name: "Split Halves",
+      description: "Two-tone color split layout.",
+      category: "Bold",
+      texts: ["eyebrow", "heading", "subheading", "footer"],
+      images: [],
+      defaultTheme: { bgFrom: "#111827", bgTo: "#111827", accent: "#6366f1", accent2: "#ec4899", text: "#ffffff", muted: "#cbd5e1" },
+      defaultFonts: { heading: "Poppins", body: "Inter" },
+    },
+    render: T16_SplitHalves,
+  },
+  {
+    meta: {
+      id: "magazine",
+      name: "Magazine Masthead",
+      description: "Big condensed masthead title.",
+      category: "Editorial",
+      texts: ["eyebrow", "heading", "subheading"],
+      images: ["logo"],
+      defaultTheme: { bgFrom: "#facc15", bgTo: "#f59e0b", accent: "#111827", accent2: "#dc2626", text: "#111827", muted: "#451a03" },
+      defaultFonts: { heading: "Bebas Neue", body: "Inter" },
+    },
+    render: T17_Magazine,
+  },
+  {
+    meta: {
+      id: "pastel",
+      name: "Soft Pastel",
+      description: "Gentle pastel gradients, light text.",
+      category: "Modern",
+      texts: ["badge", "heading", "subheading", "footer"],
+      images: [],
+      defaultTheme: { bgFrom: "#fbcfe8", bgTo: "#c7d2fe", accent: "#ec4899", accent2: "#8b5cf6", text: "#111827", muted: "#4b5563" },
+      defaultFonts: { heading: "Poppins", body: "Inter" },
+    },
+    render: T18_Pastel,
+  },
+  {
+    meta: {
+      id: "tech-grid",
+      name: "Tech Grid",
+      description: "Dot-grid background, mono accents.",
+      category: "Tech",
+      texts: ["eyebrow", "heading", "subheading"],
+      images: [],
+      defaultTheme: { bgFrom: "#0a0a0a", bgTo: "#0a0a0a", accent: "#22c55e", accent2: "#38bdf8", text: "#ffffff", muted: "#94a3b8" },
+      defaultFonts: { heading: "Space Grotesk", body: "Inter" },
+    },
+    render: T19_TechGrid,
+  },
+  {
+    meta: {
+      id: "collage",
+      name: "Creative Collage",
+      description: "Grid collage of photos and text.",
+      category: "Photo",
+      texts: ["badge", "heading", "subheading"],
+      images: ["main", "secondary", "logo"],
+      defaultTheme: { bgFrom: "#0f172a", bgTo: "#1e1b4b", accent: "#f472b6", accent2: "#60a5fa", text: "#ffffff", muted: "#cbd5e1" },
+      defaultFonts: { heading: "Poppins", body: "Inter" },
+    },
+    render: T20_Collage,
+  },
+];
+
+export function getTemplate(id: string): TemplateEntry | undefined {
+  return TEMPLATES.find((t) => t.meta.id === id);
+}
